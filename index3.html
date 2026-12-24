@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>
+        Contact Form
+    </title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        #output {
+            display: none;
+            margin-top: 20px;
+            background: burlywood;
+            padding: 10px;
+        }
+    </style>  
+    </head>
+    <body>
+        <h2>Contact Us</h2>
+        <form onsubmit = "showDetails(event)">
+            Name : <input type = "text" id = "name"><br><br>
+            Email: <input type = "email" id = "email"><br><br>
+            College : <input type = "text" id = "college"><br><br>
+            Address : <input type = "text" id = "address"><br><br>
+            Age : <input type =  "text" id = "age"><br><br>
+            <button type = "Submit">Submit</button>
+        </form>
+        <button onclick = "toggleDetails()">Show/Hide Details</button>
+        <div id = "output"></div>
+        <script>
+            function showDetails(event) {
+                event.preventDefault();
+                let name = document.getElementById("name").value;
+                let email = document.getElementById("email").value;
+                let college = document.getElementById("college").value;
+                let address = document.getElementById("address").value;
+                let age = document.getElementById("age").value;
+document.getElementById("output").innerHTML = 
+"<h3>User Details </h3>" +
+"Name : " + name + "<br>" +
+"Email : " + email + "<br>" +
+"College : " + college + "<br>" +
+"Address : "+ address + "<br>" +
+"Age : " + age;
+document.getElementId("output").style.display = "block"; 
+            }
+            function toggleDetails() {
+                let x = document.getElementById("output");
+                if (getComputedStyle(x).display === "none") {
+                x.style.display = "block";}
+                else {
+                    x.style.display = "none";
+            }
+        }
+        </script>
+    </body>
+</html>
